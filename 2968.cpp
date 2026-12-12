@@ -26,10 +26,6 @@ int main() {
     for(ull i = 0;i < t;i ++){
         ull n = 0;
         std::cin >> n;
-        if(ifSquare(n)){
-            std::cout << getSquare(n) << "\n";
-            continue;
-        }
         ull r = 1;
         for(ull p = 2;p *p <= n && p <= 1000000;p ++){
             if(n % p != 0) continue;
@@ -43,6 +39,7 @@ int main() {
                 r = r * p;
             }
         }
+        if (n > 1 && ifSquare(n)) r *= getSquare(n);
         std::cout << r <<"\n";
     }
 
