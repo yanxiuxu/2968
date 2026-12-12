@@ -22,7 +22,7 @@ std::vector<ull> primes(ull n){
     std::vector<bool> grid(n + 1,false);
     std::vector<ull>primes;
     for(ull i = 2;i <= n;i ++){
-        if(grid[2] == true) continue;
+        if(grid[i] == true) continue;
         primes.emplace_back(i);
         for(ull j = i * i;j <= n;j += i){
             grid[j] = true;
@@ -42,6 +42,7 @@ int main() {
         std::cin >> n;
         ull r = 1;
         for(ull p : prime){
+            if(n == 1) break;
             if(n % p != 0) continue;
             ull count = 0;
             while(n % p == 0){
