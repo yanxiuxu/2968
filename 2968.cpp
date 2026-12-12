@@ -7,6 +7,26 @@ using ull = unsigned long long;
 int main() {
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
+    ull t = 0;
+    std::cin >> t;
+    for(ull i = 0;i < t;i ++){
+        ull n = 0;
+        std::cin >> n;
+        ull r = 1;
+        for(ull p = 2;p *p <= n;p ++){
+            if(n % p != 0) continue;
+            ull count = 0;
+            while(n % p == 0){
+                n /= p;
+                count ++;
+            }
+            count /= 2;
+            for(ull i = 0;i < count;i ++){
+                r = r * p;
+            }
+        }
+        std::cout << r <<"\n";
+    }
 
     return 0;
 }
