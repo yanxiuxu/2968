@@ -13,7 +13,7 @@ int main() {
         ull n = 0;
         std::cin >> n;
         ull r = 1;
-        for(ull p = 2;p *p <= n;p ++){
+        for(ull p = 2;p *p <= n && p <= 1000000;p ++){
             if(n % p != 0) continue;
             ull count = 0;
             while(n % p == 0){
