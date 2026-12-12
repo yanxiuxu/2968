@@ -18,16 +18,30 @@ ull getSquare(ull n){
     return s;
 }
 
+std::vector<ull> primes(ull n){
+    std::vector<bool> grid(n + 1,false);
+    std::vector<ull>primes;
+    for(ull i = 2;i <= n;i ++){
+        if(grid[2] == true) continue;
+        primes.emplace_back(i);
+        for(ull j = i * i;j <= n;j += i){
+            grid[j] = true;
+        }
+    }
+    return primes;
+}
+
 int main() {
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
+    std::vector<ull> prime = primes(1000000);
     ull t = 0;
     std::cin >> t;
     for(ull i = 0;i < t;i ++){
         ull n = 0;
         std::cin >> n;
         ull r = 1;
-        for(ull p = 2;p *p <= n && p <= 1000000;p ++){
+        for(ull p : prime){
             if(n % p != 0) continue;
             ull count = 0;
             while(n % p == 0){
